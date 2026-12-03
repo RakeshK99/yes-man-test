@@ -233,12 +233,12 @@ function drawDone() {
 function scrollFlow() { $('#study').scrollIntoView({ behavior: 'smooth' }); }
 
 // ---------------- Results ----------------
-const f2 = (x) => (isFinite(x) ? x.toFixed(2) : '–');
-const s2 = (x) => (isFinite(x) ? (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2) : '–');
-const fmtP = (p) => (!isFinite(p) ? '–' : p < 0.001 ? '< .001' : '= ' + p.toFixed(3).replace(/^0/, ''));
-const pct = (x) => (isFinite(x) ? Math.round(x * 100) + '%' : '–');
-const sig = (p) => isFinite(p) && p < 0.05;
-const dWord = (d) => { const a = Math.abs(d); return !isFinite(a) ? '' : a < 0.2 ? 'negligible' : a < 0.5 ? 'small' : a < 0.8 ? 'medium' : 'large'; };
+const f2 = (x) => (Number.isFinite(x) ? x.toFixed(2) : '–');
+const s2 = (x) => (Number.isFinite(x) ? (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2) : '–');
+const fmtP = (p) => (!Number.isFinite(p) ? '–' : p < 0.001 ? '< .001' : '= ' + p.toFixed(3).replace(/^0/, ''));
+const pct = (x) => (Number.isFinite(x) ? Math.round(x * 100) + '%' : '–');
+const sig = (p) => Number.isFinite(p) && p < 0.05;
+const dWord = (d) => { const a = Math.abs(d); return !Number.isFinite(a) ? '' : a < 0.2 ? 'negligible' : a < 0.5 ? 'small' : a < 0.8 ? 'medium' : 'large'; };
 
 function dotChart(rows, title, id, note) {
   const W = 680, L = 200, R = 20, rowH = 50, top = 10, H = top + rows.length * rowH + 30, lo = -3, hi = 3;
@@ -253,7 +253,7 @@ function dotChart(rows, title, id, note) {
     g += `<text class="lbl" x="0" y="${cy + 4}">${esc(r.label)}</text>`;
     [['self', -8, 'var(--blind)'], ['friend', 8, 'var(--labeled)']].forEach(([k, dy, col]) => {
       const d = r[k];
-      if (!d || !isFinite(d.mean)) return;
+      if (!d || !Number.isFinite(d.mean)) return;
       const y = cy + dy;
       g += `<line x1="${x(d.lo)}" x2="${x(d.hi)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`;
       g += k === 'self'
@@ -263,7 +263,7 @@ function dotChart(rows, title, id, note) {
       g += `<rect class="hit" x="${x(d.lo) - 6}" y="${y - 8}" width="${Math.max(16, x(d.hi) - x(d.lo) + 12)}" height="16" data-tip="${esc(tipText)}"/>`;
     });
   });
-  const cell = (d) => (d && isFinite(d.mean) ? `${s2(d.mean)} [${s2(d.lo)}, ${s2(d.hi)}]` : '–');
+  const cell = (d) => (d && Number.isFinite(d.mean) ? `${s2(d.mean)} [${s2(d.lo)}, ${s2(d.hi)}]` : '–');
   const tableRows = rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="n">${cell(r.self)}</td><td class="n">${cell(r.friend)}</td></tr>`).join('');
   return `<div class="figure">
     <div class="cap"><h3>${title}</h3><div class="legend">
@@ -342,7 +342,7 @@ function renderResults(R) {
   const E = R.exploratory, sf = E.socialVsFactual;
   const exp = `<div class="scroll-x"><table class="data"><thead><tr><th>Exploratory</th><th>Result</th><th>p</th></tr></thead><tbody>
     <tr><td>Social vs. factual scenarios</td><td>${sf ? `Social minus factual: ${s2(sf.meanDiff)} [${s2(sf.lo)}, ${s2(sf.hi)}], t(${sf.df}) = ${f2(sf.t)}` : 'Not enough data'}</td><td class="n">${sf ? fmtP(sf.p) : '–'}</td></tr>
-    <tr><td>AI use frequency × preference</td><td>${E.aiFreq && isFinite(E.aiFreq.rho) ? `Spearman ρ = ${f2(E.aiFreq.rho)} (n = ${E.aiFreq.n})` : 'Not enough data'}</td><td class="n">${E.aiFreq ? fmtP(E.aiFreq.p) : '–'}</td></tr>
+    <tr><td>AI use frequency × preference</td><td>${E.aiFreq && Number.isFinite(E.aiFreq.rho) ? `Spearman ρ = ${f2(E.aiFreq.rho)} (n = ${E.aiFreq.n})` : 'Not enough data'}</td><td class="n">${E.aiFreq ? fmtP(E.aiFreq.p) : '–'}</td></tr>
     <tr><td>Question order check</td><td>${E.questionOrder.enough ? `Preference asked first minus second: ${s2(E.questionOrder.t.diff)}, t(${E.questionOrder.t.df.toFixed(1)}) = ${f2(E.questionOrder.t.t)}` : 'Not enough data'}</td><td class="n">${E.questionOrder.enough ? fmtP(E.questionOrder.t.p) : '–'}</td></tr>
   </tbody></table></div>`;
 
