@@ -2,7 +2,11 @@
 
 A live experiment on AI sycophancy, built for COMM 349 (University of Michigan, Fall 2026).
 
-Visitors read six advice questions, each answered by a sycophantic "Yes-Man" chatbot and an honest "Friction" chatbot, and choose which answer they'd rather receive and which they'd trust. Half are randomly assigned to see the bots labeled. Every completed response is stored anonymously, and the results section recomputes the statistics live.
+A preregistered online experiment. Participants rate six pairs of chatbot responses (one sycophantic, one honest) on which they'd rather receive and which gives better advice. They are randomly assigned to imagine either that they sent each message about their own situation, or that a close friend did. Every completed response is stored anonymously, and the results section recomputes the statistics live.
+
+- Participants see a neutral study page ("Chatbot Advice Study"). The hypotheses, method and results stay hidden until they finish.
+- Share the root URL with participants. Visiting `/#project` opens the full project (and marks that browser as having seen the hypotheses).
+- Design, hypotheses and analysis plan: `docs/preregistration.md`.
 
 ## Structure
 
@@ -27,16 +31,18 @@ Visitors read six advice questions, each answered by a sycophantic "Yes-Man" cha
 
 ## Before launching
 
-Take the study once yourself to test it, then clear test data in the Neon SQL editor:
+Pilot the study with one or two people, then clear the pilot data in the Neon SQL editor:
 
 ```sql
-TRUNCATE participants;
+TRUNCATE responses_v2;
 ```
+
+Then submit `docs/preregistration.md` on AsPredicted or OSF before sharing the link.
 
 ## Getting the data
 
 - CSV: `https://YOUR-SITE.vercel.app/api/export?key=YOUR_EXPORT_KEY`
-- Reproduce the analysis: `pip install pandas scipy statsmodels`, then `python analysis/analyze.py yes-man-test-data.csv`
+- Reproduce the analysis: `pip install pandas scipy statsmodels`, then `python analysis/analyze.py advice-study-data.csv`
 
 ## Local preview
 

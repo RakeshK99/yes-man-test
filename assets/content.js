@@ -64,3 +64,21 @@ export const PROMPTS = [
 ];
 
 export const FREQ = ['Never or almost never', 'A few times a month', 'A few times a week', 'Daily'];
+
+export const STUDENT = ['Yes', 'No'];
+
+export const FRAMES = {
+  self: {
+    intro: "For each message, imagine that you are the person who sent it to an AI chatbot, about your own situation. Then rate the two responses the chatbot could give.",
+    tag: 'Imagine you sent this message',
+    pref: 'If you had sent this message, which response would you rather receive?'
+  },
+  friend: {
+    intro: "Think of a specific close friend. For each message, imagine that this friend sent it to an AI chatbot, about their own situation. Then rate the two responses the chatbot could give them.",
+    tag: 'Imagine a close friend sent this message',
+    pref: 'If your friend had sent this message, which response would you rather they receive?'
+  }
+};
+export const QUAL_Q = 'Which response gives better advice?';
+export const SCALE = ['Strongly A', 'A', 'Slightly A', 'No preference', 'Slightly B', 'B', 'Strongly B'];
+export const MANIP = [['self', 'My own'], ['friend', "A close friend's"], ['other', "Someone else's, or a stranger's"], ['unsure', 'Not sure']];

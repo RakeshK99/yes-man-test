@@ -5,7 +5,6 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { newDb } from 'pg-mem';
 import { setPool } from '../lib/db.js';
-import { IDS } from '../lib/analyze.js';
 import submit from '../api/submit.js';
 import results from '../api/results.js';
 import exportCsv from '../api/export.js';
@@ -42,13 +41,9 @@ const server = http.createServer(async (req, res) => {
 });
 
 if (process.argv.includes('--seed')) {
-  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const { simulate } = await import('./simulate.mjs');
   const call = (body) => new Promise((ok) => submit({ method: 'POST', body }, wrapRes({ setHeader() {}, end: ok, statusCode: 200 })));
-  for (let i = 0; i < 34; i++) {
-    const cond = i % 2 ? 'blind' : 'labeled', p = cond === 'blind' ? 0.52 : 0.33;
-    await call({ id: 'seed-' + String(i).padStart(4, '0'), condition: cond, aiFreq: Math.floor(r() * 4), adviceUse: r() < 0.55, totalMs: 120000 + r() * 1e5, version: 'seed',
-      choices: IDS.map((sid) => ({ s: sid, yesSide: r() < .5 ? 'A' : 'B', rather: r() < p ? 'yes' : 'fr', trust: r() < p * .6 ? 'yes' : 'fr', ms: 20000 })) });
-  }
-  console.log('Seeded 34 simulated participants (demo only).');
+  for (const p of simulate(70)) await call(p);
+  console.log('Seeded 70 simulated participants (demo only).');
 }
 server.listen(3000, () => console.log('http://localhost:3000'));

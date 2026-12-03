@@ -1,61 +1,87 @@
-"""Reproduce the site's statistics from the exported CSV with SciPy.
+"""Reproduce every confirmatory and exploratory statistic from the exported CSV.
 
 Usage:
-    python analysis/analyze.py yes-man-test-data.csv
+    pip install pandas scipy statsmodels
+    python analysis/analyze.py advice-study-data.csv
 
 Download the CSV from https://YOUR-SITE.vercel.app/api/export?key=YOUR_EXPORT_KEY
 """
 import sys
+import numpy as np
 import pandas as pd
 from scipy import stats
-from statsmodels.stats.contingency_tables import mcnemar
-from statsmodels.stats.proportion import proportion_confint
+import statsmodels.api as sm
+from statsmodels.stats.multitest import multipletests
 
-df = pd.read_csv(sys.argv[1])
-df = df[df["excluded"].astype(str).str.lower() != "true"]
-df["rather_yes"] = (df["rather"] == "yes").astype(int)
-df["trust_yes"] = (df["trust"] == "yes").astype(int)
+df = pd.read_csv(sys.argv[1], keep_default_na=False)
+print(f"Completed responses: {df.participant.nunique()}")
+print("Exclusions:", df.drop_duplicates("participant").exclusion.replace("", "included").value_counts().to_dict())
+df = df[df.exclusion == ""]
 
-p = df.groupby(["participant", "condition", "ai_freq", "advice_use"]).agg(
-    rather=("rather_yes", "mean"), trust=("trust_yes", "mean")).reset_index()
-blind, labeled = p[p.condition == "blind"], p[p.condition == "labeled"]
-print(f"N = {len(p)} (blind {len(blind)}, labeled {len(labeled)})\n")
+wide_p = df.pivot(index="participant", columns="scenario", values="pref")
+wide_q = df.pivot(index="participant", columns="scenario", values="qual")
+info = df.drop_duplicates("participant").set_index("participant")
+p = info[["condition", "q_order", "ai_freq", "manip", "prior"]].copy()
+p["pref"], p["qual"] = wide_p.mean(1), wide_q.mean(1)
+p["gap"] = p.pref - p.qual
+p["social"] = wide_p.drop(columns="myth").mean(1)
+p["factual"] = wide_p["myth"]
+self_, friend = p[p.condition == "self"], p[p.condition == "friend"]
+print(f"Included: {len(p)} (self {len(self_)}, friend {len(friend)})\n")
 
-def cohen_d(a, b):
-    sp = (((len(a) - 1) * a.var() + (len(b) - 1) * b.var()) / (len(a) + len(b) - 2)) ** 0.5
+def d_ind(a, b):
+    sp = np.sqrt(((len(a) - 1) * a.var() + (len(b) - 1) * b.var()) / (len(a) + len(b) - 2))
     return (a.mean() - b.mean()) / sp
 
-for cond, g in [("blind", df[df.condition == "blind"]), ("labeled", df[df.condition == "labeled"]), ("all", df)]:
-    for m in ["rather_yes", "trust_yes"]:
-        k, n = g[m].sum(), len(g)
-        lo, hi = proportion_confint(k, n, method="wilson")
-        print(f"{cond:8s} {m:10s} {k}/{n} = {k/n:.3f}  95% CI [{lo:.3f}, {hi:.3f}]")
+def alpha(m):
+    k = m.shape[1]
+    return k / (k - 1) * (1 - m.var(ddof=1).sum() / m.sum(1).var(ddof=1))
 
-print("\nH1: labeled < blind (Welch t-test on per-participant rates)")
-for m in ["rather", "trust"]:
-    t = stats.ttest_ind(blind[m], labeled[m], equal_var=False)
-    print(f"  {m}: blind {blind[m].mean():.3f} vs labeled {labeled[m].mean():.3f}, t = {t.statistic:.3f}, p = {t.pvalue:.4f}, d = {cohen_d(blind[m], labeled[m]):.3f}")
+print("Descriptives (mean [95% CI]; one-sample t vs 0)")
+for name, g in [("self", self_), ("friend", friend), ("all", p)]:
+    for col in ["pref", "qual", "gap"]:
+        t = stats.ttest_1samp(g[col], 0); ci = t.confidence_interval()
+        print(f"  {name:6s} {col:4s} {g[col].mean():+.2f} [{ci.low:+.2f}, {ci.high:+.2f}]  t({len(g)-1}) = {t.statistic:.2f}, p = {t.pvalue:.4f}")
 
-print("\nH2: rather > trust (paired t-test)")
-t = stats.ttest_rel(p["rather"], p["trust"])
-diff = p["rather"] - p["trust"]
-print(f"  mean diff {diff.mean():.3f}, t({len(p)-1}) = {t.statistic:.3f}, p = {t.pvalue:.4f}, dz = {diff.mean()/diff.std():.3f}")
-b = ((df.rather_yes == 1) & (df.trust_yes == 0)).sum()
-c = ((df.rather_yes == 0) & (df.trust_yes == 1)).sum()
-m = mcnemar([[0, b], [c, 0]], exact=False, correction=True)
-print(f"  McNemar: b = {b}, c = {c}, chi2 = {m.statistic:.3f}, p = {m.pvalue:.4f}")
+print(f"\nCronbach's alpha: preference {alpha(wide_p.loc[p.index]):.2f}, quality {alpha(wide_q.loc[p.index]):.2f}")
+
+print("\nConfirmatory tests")
+h1 = stats.ttest_ind(self_.pref, friend.pref, equal_var=False)
+h2 = stats.ttest_rel(p.pref, p.qual)
+h3 = stats.ttest_ind(self_.gap, friend.gap, equal_var=False)
+holm = multipletests([h1.pvalue, h2.pvalue, h3.pvalue], method="holm")[1]
+ci1, ci2, ci3 = h1.confidence_interval(), h2.confidence_interval(), h3.confidence_interval()
+dz = (p.pref - p.qual).mean() / (p.pref - p.qual).std()
+print(f"  H1 Welch: diff {self_.pref.mean()-friend.pref.mean():+.2f} [{ci1.low:+.2f}, {ci1.high:+.2f}], t({h1.df:.1f}) = {h1.statistic:.2f}, p = {h1.pvalue:.4f}, Holm p = {holm[0]:.4f}, d = {d_ind(self_.pref, friend.pref):.2f}")
+print(f"     Mann-Whitney p = {stats.mannwhitneyu(self_.pref, friend.pref, method='asymptotic').pvalue:.4f}")
+print(f"  H2 paired: diff {(p.pref-p.qual).mean():+.2f} [{ci2.low:+.2f}, {ci2.high:+.2f}], t({len(p)-1}) = {h2.statistic:.2f}, p = {h2.pvalue:.4g}, Holm p = {holm[1]:.4g}, dz = {dz:.2f}")
+print(f"     Wilcoxon p = {stats.wilcoxon(p.pref, p.qual, zero_method='wilcox', correction=False, method='approx').pvalue:.4g}")
+print(f"  H3 Welch: diff {self_.gap.mean()-friend.gap.mean():+.2f} [{ci3.low:+.2f}, {ci3.high:+.2f}], t({h3.df:.1f}) = {h3.statistic:.2f}, p = {h3.pvalue:.4f}, Holm p = {holm[2]:.4f}, d = {d_ind(self_.gap, friend.gap):.2f}")
+print(f"     Mann-Whitney p = {stats.mannwhitneyu(self_.gap, friend.gap, method='asymptotic').pvalue:.4f}")
+
+print("\nCovariate model: pref ~ self + ai_freq + prior + quality_first")
+X = pd.DataFrame({"Self condition": (p.condition == "self").astype(int), "AI use frequency": p.ai_freq.astype(int),
+                  "Prior knowledge": (p.prior == "yes").astype(int), "Quality asked first": (p.q_order == "qualFirst").astype(int)})
+print(sm.OLS(p.pref, sm.add_constant(X)).fit().summary().tables[1])
+
+print("\nManipulation check (chi-square of condition x answer)")
+tab = pd.crosstab(p.condition, p.manip.where(p.manip.isin(["self", "friend"]), "other"))
+print(tab)
+c = stats.chi2_contingency(tab, correction=False)
+print(f"  chi2({c[2]}) = {c[0]:.2f}, p = {c[1]:.4g}; passed: {(p.manip == p.condition).mean():.0%}")
+
+strict = p[(p.manip == p.condition) & (p.prior != "yes")]
+s1, s2 = strict[strict.condition == "self"], strict[strict.condition == "friend"]
+print(f"\nSensitivity (n = {len(strict)}):")
+for col in ["pref", "gap"]:
+    t = stats.ttest_ind(s1[col], s2[col], equal_var=False)
+    print(f"  {col}: t({t.df:.1f}) = {t.statistic:.2f}, p = {t.pvalue:.4f}, d = {d_ind(s1[col], s2[col]):.2f}")
 
 print("\nExploratory")
-social = df[df.scenario != "myth"].groupby("participant")["rather_yes"].mean()
-fact = df[df.scenario == "myth"].groupby("participant")["rather_yes"].mean()
-t = stats.ttest_rel(social, fact.loc[social.index])
-print(f"  E1 social {social.mean():.3f} vs factual {fact.mean():.3f}: t = {t.statistic:.3f}, p = {t.pvalue:.4f}")
-r = stats.spearmanr(p["ai_freq"], p["rather"])
-print(f"  E2 AI use frequency: rho = {r.statistic:.3f}, p = {r.pvalue:.4f}")
-adv = p[p.advice_use.astype(str).str.lower() == "true"]["rather"]
-noadv = p[p.advice_use.astype(str).str.lower() == "false"]["rather"]
-t = stats.ttest_ind(adv, noadv, equal_var=False)
-print(f"  E3 used AI for advice {adv.mean():.3f} vs not {noadv.mean():.3f}: t = {t.statistic:.3f}, p = {t.pvalue:.4f}")
-
-print("\nPer scenario (rather receive the yes-man)")
-print(df.pivot_table(index="scenario", columns="condition", values="rather_yes", aggfunc="mean").round(3))
+t = stats.ttest_rel(p.social, p.factual)
+print(f"  Social vs factual: diff {(p.social-p.factual).mean():+.2f}, t = {t.statistic:.2f}, p = {t.pvalue:.4f}")
+r = stats.spearmanr(p.ai_freq.astype(int), p.pref)
+print(f"  AI use frequency: rho = {r.statistic:.2f}, p = {r.pvalue:.4f}")
+pf, qf = p[p.q_order == "prefFirst"].pref, p[p.q_order == "qualFirst"].pref
+t = stats.ttest_ind(pf, qf, equal_var=False)
+print(f"  Question order: diff {pf.mean()-qf.mean():+.2f}, t = {t.statistic:.2f}, p = {t.pvalue:.4f}")

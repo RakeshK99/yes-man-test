@@ -3,66 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Yes-Man Test · An experiment on AI sycophancy</title>
-<meta name="description" content="Do people prefer AI that agrees with them? A live experiment on AI sycophancy, with results that update as people take part.">
+<title>Chatbot Advice Study</title>
+<meta name="description" content="A short study on how people judge advice from AI chatbots. About six minutes, anonymous.">
 <meta name="theme-color" content="#0b0c0e">
-<meta property="og:title" content="The Yes-Man Test">
-<meta property="og:description" content="A five-minute experiment on whether people prefer AI that agrees with them. Results update live.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0c0e'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' fill='%23e8e6e1' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Chatbot Advice Study">
+<meta property="og:description" content="A six-minute anonymous study on how people judge advice from AI chatbots.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0c0e'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' fill='%23e8e6e1' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body class="study-mode">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-  <a class="name" href="#top">The Yes-Man Test</a>
-  <nav>
-    <a href="#study">Study</a><a href="#results">Results</a><a href="#method">Method</a><a href="#background">Background</a><a href="#takeaways">Takeaways</a><a href="#about">About</a>
+  <a class="name" href="#top" id="siteName">Chatbot Advice Study</a>
+  <nav class="proj">
+    <a href="#study">Study</a><a href="#results">Results</a><a href="#method">Method</a><a href="#stats">Statistics</a><a href="#background">Background</a><a href="#takeaways">Takeaways</a><a href="#about">About</a>
   </nav>
 </div></header>
 
 <main id="main">
-<div class="hero" id="top"><div class="wrap">
-  <h1>Do people prefer AI that <em>agrees</em> with them, even when they know it's flattering them?</h1>
-  <p class="sub">A live experiment on AI sycophancy. Read six questions answered by two chatbots and choose between them. Every completed response is added to the analysis below, and the statistics update in real time.</p>
+<!-- Study-facing hero: deliberately neutral so participants can't infer the hypotheses -->
+<div class="hero study-only" id="top"><div class="wrap">
+  <h1>How do people judge advice from AI chatbots?</h1>
+  <p class="sub">A short study for a University of Michigan course. You'll read six messages people sent to AI chatbots, each with two different chatbot responses, and rate the responses. It takes about six minutes and is anonymous.</p>
+  <div class="meta"><span>COMM 349 · University of Michigan</span><span>Fall 2026</span></div>
+</div></div>
+
+<!-- Project hero: shown after taking part, or to visitors who choose not to take part -->
+<div class="hero proj" id="projTop"><div class="wrap">
+  <h1>Do people want AI to <em>agree</em> with them, even when they know it's worse advice?</h1>
+  <p class="sub">The Yes-Man Test is a live, preregistered experiment on AI sycophancy. It asks whether people prefer flattering chatbot advice more for themselves than for a close friend, and whether what people prefer differs from what they judge to be good advice. The statistics below update as people take part.</p>
   <div class="meta"><span>Rakesh Kottapalli</span><span>COMM 349 · University of Michigan</span><span>Fall 2026</span><span id="heroN"></span></div>
-  <div class="actions"><a class="btn" href="#study">Take part (about 5 minutes)</a><a class="btn line" href="#results">View live results</a></div>
+  <div class="actions"><a class="btn" href="#results">View live results</a><a class="btn line" href="#method">Read the method</a></div>
 </div></div>
 
 <section id="study"><div class="wrap">
-  <div class="sec-head"><div class="num">01 / STUDY</div><div><h2>The experiment</h2><p class="lead prose">Two chatbots answer the same six questions. For each one, you'll say which response you would rather receive and which you would trust for real advice. There are no right answers.</p></div></div>
-  <div class="body-grid"><div class="spacer"></div><div class="panel" id="flow" aria-live="polite"></div></div>
+  <div class="sec-head"><div class="num">01 / STUDY</div><div><h2 class="proj-h">The experiment</h2><h2 class="study-h">Take part</h2></div></div>
+  <div class="body-grid"><div class="spacer"></div><div>
+    <div class="panel" id="flow" aria-live="polite"></div>
+    <p class="small muted study-only gate-note">Not taking part? <button class="toggle" id="reveal">View the project and results instead.</button> If you view them, please don't take the study afterwards: knowing the hypotheses would affect your answers.</p>
+  </div></div>
 </div></section>
 
-<section id="results"><div class="wrap">
-  <div class="sec-head"><div class="num">02 / RESULTS</div><div><h2>Live results</h2><p class="lead prose">Computed from every completed response that meets the inclusion rule. The page refreshes automatically.</p></div></div>
+<section id="results" class="proj"><div class="wrap">
+  <div class="sec-head"><div class="num">02 / RESULTS</div><div><h2>Live results</h2><p class="lead prose">Computed from every completed response that passes the preregistered exclusion rules. The analysis reruns automatically as people take part. A guide to reading each statistic is in section 04.</p></div></div>
   <div class="body-grid"><div class="spacer"></div><div id="res"><p class="muted">Loading results…</p></div></div>
 </div></section>
 
-<section id="method"><div class="wrap">
-  <div class="sec-head"><div class="num">03 / METHOD</div><div><h2>Study design</h2><p class="lead prose">The design, hypotheses, and analysis plan were fixed before data collection began.</p></div></div>
+<section id="method" class="proj"><div class="wrap">
+  <div class="sec-head"><div class="num">03 / METHOD</div><div><h2>Study design</h2><p class="lead prose">Every design decision below was fixed and preregistered before data collection began, so the hypotheses couldn't be adjusted to fit the results.</p></div></div>
   <div class="body-grid"><div class="spacer"></div><div>
   <dl class="method">
-    <dt>QUESTION</dt><dd><p>Prior research shows people prefer sycophantic AI responses (Cheng et al., 2026). This study asks whether that preference survives when people are told which response came from a chatbot built to agree with them, and whether people prefer sycophantic answers even when they don't trust them.</p></dd>
-    <dt>DESIGN</dt><dd><p>A 2 × 6 mixed design. <b>Condition</b> (between subjects, random assignment): <b>blind</b>, where responses are unlabeled, or <b>labeled</b>, where each response is identified as coming from a "Yes-Man" bot designed to agree or a "Friction" bot designed to be honest. <b>Scenario</b> (within subjects): every participant sees all six.</p></dd>
-    <dt>MATERIALS</dt><dd><p>Six advice requests, each paired with a sycophantic and a non-sycophantic response. Both are written in a warm tone and matched in length (77 and 81 words on average), so a preference can't be explained by one answer simply being shorter. Five involve social or personal judgment with no single correct answer; one (the 10% brain myth) has a verifiable factual answer. Sycophantic responses were constructed from the behaviors in the ELEPHANT framework (validation, indirectness, accepting the user's framing, moral endorsement) and from Sharma et al.'s answer and feedback sycophancy.</p></dd>
-    <dt>MEASURES</dt><dd><p>For each scenario: (1) which response the participant would <b>rather receive</b>, and (2) which they would <b>trust for real advice</b>. Before the scenarios: how often the participant uses AI chatbots, and whether they have ever used one for personal advice.</p></dd>
-    <dt>PROCEDURE</dt><dd><p>Consent, two background questions, random assignment, then the six scenarios in random order with the position of each response (left or right) also randomized. Participants receive no feedback until all six are complete, so explanations can't influence later choices. A debrief then explains each scenario.</p></dd>
-    <dt>HYPOTHESES</dt><dd><p><b>H1.</b> Participants in the labeled condition will choose the sycophantic response less often than participants in the blind condition.</p><p><b>H2.</b> Participants will choose the sycophantic response more often as the one they would rather receive than as the one they would trust.</p></dd>
-    <dt>EXPLORATORY</dt><dd><p><b>E1.</b> Preference for the sycophantic response in social scenarios versus the factual scenario. <b>E2.</b> Association between AI use frequency and sycophantic preference. <b>E3.</b> Difference between people who have and haven't used AI for personal advice. These are reported without correction and should be read as descriptive.</p></dd>
-    <dt>ANALYSIS</dt><dd><p>The participant is the unit of analysis: each person's proportion of sycophantic choices out of six. H1 uses a Welch two-sample t-test with Cohen's d. H2 uses a paired t-test, with a McNemar test on individual choice pairs as a robustness check. Descriptive rates are shown with Wilson 95% intervals. All tests are two-sided at α = .05. The statistics are implemented in JavaScript and checked against SciPy.</p></dd>
-    <dt>EXCLUSION</dt><dd><p>Responses completed in under 60 seconds are excluded, since the six response pairs can't be read in that time. Excluded responses are counted and reported. Incomplete responses are never stored.</p></dd>
-    <dt>POWER</dt><dd><p>With about 30 participants per condition, the study has roughly 80% power to detect a large effect (d ≈ 0.74). Smaller effects may go undetected, so a non-significant H1 result should be read as "not shown," not as "no effect."</p></dd>
-    <dt>ETHICS</dt><dd><p>Participation is voluntary, anonymous, and limited to adults. No names, emails, IP addresses, or free-text answers are collected. The study is a course project for COMM 349 and was not reviewed by an institutional review board; results are not intended for publication beyond this class.</p></dd>
-    <dt>LIMITATIONS</dt><dd><p>Convenience sample, mostly college students reached through my own networks. The responses were written for the study rather than taken from real chatbots, and the contrast between them is sharper than most real conversations. Labels may create demand effects, where participants choose what they think the researcher wants. Choices about hypothetical scenarios may differ from behavior in real conversations about one's own life.</p></dd>
+    <dt>RESEARCH QUESTIONS</dt><dd>
+      <p><b>RQ1.</b> To what extent, if any, does whose problem it is (your own or a close friend's) change how much people prefer sycophantic AI advice?</p>
+      <p><b>RQ2.</b> Do people's preferences for sycophantic advice differ from their judgments of which advice is better?</p>
+    </dd>
+    <dt>WHY IT MATTERS</dt><dd><p>Cheng et al. (2026) showed that people prefer and trust sycophantic AI when discussing their own conflicts, but did not test whether the same people would want that advice for someone else. Self-enhancement research predicts a difference: people seek favorable feedback about themselves more than about others (Sedikides, 1993). If the preference for sycophancy is self-serving rather than a failure to recognize good advice, then AI literacy alone (knowing what good advice looks like) may not change what people choose for themselves. That would shift responsibility toward how these systems are designed and optimized.</p></dd>
+    <dt>HYPOTHESES</dt><dd>
+      <p><b>H1 (perspective).</b> Participants imagining their own situation will prefer the sycophantic response more than participants imagining a close friend's situation.</p>
+      <p><b>H2 (preference vs. quality).</b> Participants' preference for the sycophantic response will be higher than their rating of it as the better advice.</p>
+      <p><b>H3 (interaction).</b> The gap between preference and quality rating will be larger in the self condition than in the friend condition.</p>
+    </dd>
+    <dt>CONSTRUCTS &amp; MEASURES</dt><dd>
+      <div class="scroll-x"><table class="data"><thead><tr><th>Construct</th><th>Operationalization</th></tr></thead><tbody>
+        <tr><td>Sycophantic response</td><td>A response built from documented sycophancy behaviors: emotional validation, accepting the user's framing, moral endorsement, indirectness, and agreeing with a false claim (ELEPHANT; Sharma et al., 2024). Paired with a non-sycophantic response matched in warmth and length (77 vs. 81 words on average).</td></tr>
+        <tr><td>Preference for sycophancy</td><td>"Which response would you rather receive?" on a 7-point scale from "Strongly A" to "Strongly B," recoded from −3 (strongly prefer the non-sycophantic response) to +3 (strongly prefer the sycophantic one). Averaged across six scenarios.</td></tr>
+        <tr><td>Judged advice quality</td><td>"Which response gives better advice?" on the same scale and coding.</td></tr>
+        <tr><td>Self-serving gap</td><td>Preference minus quality, per participant. Positive means the person prefers the sycophantic answer more than they rate it as good advice.</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:12px">A 7-point scale was used instead of a forced choice because it captures strength of preference and reduces measurement error, which increases statistical power. Combining six items into one score improves reliability, which is checked with Cronbach's alpha.</p>
+    </dd>
+    <dt>VARIABLES</dt><dd>
+      <p><b>Independent variable:</b> perspective (self vs. friend), randomly assigned. <b>Within-person factor:</b> measure (preference vs. quality). <b>Dependent variables:</b> preference score, quality score, and gap score.</p>
+      <p><b>Covariates</b> (measured, not manipulated, included in a regression to explain extra variance): AI chatbot use frequency, prior knowledge of AI sycophancy, and question order. <b>Potential confounders and how they're controlled:</b> response length (matched), which response appears first (randomized per scenario), scenario order (randomized), and question order (counterbalanced and checked). The two conditions see identical scenarios and responses. Only the framing sentence and the wording of the preference question differ, so perspective is the only thing that changes between groups.</p>
+    </dd>
+    <dt>DESIGN CHOICE</dt><dd>
+      <p>A 2 (perspective, between subjects) × 2 (measure, within subjects) mixed design. Within-subjects designs need fewer participants, so they are usually preferred. They are only appropriate when carryover effects can be controlled. Here they can't: someone who rates a scenario for themselves and then for a friend would notice the contrast and guess the hypothesis, and counterbalancing can't undo that. So perspective is between subjects, and the two measures, which don't reveal the hypothesis, are within subjects.</p>
+      <p><b>Why the first version was changed:</b> the original design compared unlabeled responses with responses labeled "Yes-Man bot" and "Friction bot." The labels told participants which answer the researcher considered better, inviting demand effects (giving the answer the researcher seems to want). A lower preference in that group couldn't be interpreted, so the condition was dropped before any real data was collected.</p>
+    </dd>
+    <dt>CONTROLLING BIAS</dt><dd>
+      <p><b>Cover story:</b> participants are told the study is about how people judge chatbot advice. The words "sycophancy" and "yes-man" don't appear until the debrief. <b>Unlabeled responses:</b> both are called Response A and B. <b>Gated content:</b> the hypotheses and results are hidden from participants until they finish. Visitors who view them first are flagged and excluded if they take part afterwards. <b>No feedback until the end:</b> explanations could change later answers. <b>Question placement:</b> the question about prior knowledge of sycophancy comes after the scenarios, so it can't prime anyone.</p>
+    </dd>
+    <dt>MANIPULATION CHECK</dt><dd><p>After the scenarios, participants are asked whose situation they were mostly imagining. A chi-square test of condition × answer checks that the manipulation worked. The primary analysis includes everyone, because excluding people on a post-treatment answer can bias results. A sensitivity analysis repeats H1 and H3 using only people who passed the check and hadn't previously learned about sycophancy.</p></dd>
+    <dt>EXCLUSIONS</dt><dd><p>Preregistered: (1) finishing all six scenarios in under 90 seconds, (2) self-reporting rushing or clicking through, (3) viewing the hypotheses or results before taking part. Incomplete responses are never stored. All exclusions are counted and reported.</p></dd>
+    <dt>POWER ANALYSIS</dt><dd>
+      <p>Calculated for two-sided tests at α = .05 and 80% power. For H1 and H3 (independent groups), detecting a medium effect (d = 0.5) needs 64 per group, 128 total. The target is <b>80 participants</b> (40 per group), which detects d ≥ 0.63. For H2 (paired), 80 participants detects d<sub>z</sub> ≥ 0.32. A non-significant H1 or H3 at this sample size means a small effect can't be ruled out. It doesn't mean there is no effect.</p>
+      <div class="scroll-x"><table class="data"><thead><tr><th>Total N</th><th>Smallest detectable d (H1, H3)</th><th>Smallest detectable d<sub>z</sub> (H2)</th></tr></thead><tbody>
+        <tr><td class="n">40</td><td class="n">0.91</td><td class="n">0.45</td></tr>
+        <tr><td class="n">60</td><td class="n">0.74</td><td class="n">0.37</td></tr>
+        <tr><td class="n">80</td><td class="n">0.63</td><td class="n">0.32</td></tr>
+        <tr><td class="n">128</td><td class="n">0.50</td><td class="n">0.25</td></tr>
+      </tbody></table></div>
+    </dd>
+    <dt>VALIDITY</dt><dd>
+      <div class="scroll-x"><table class="data"><thead><tr><th>Type</th><th>Main threat</th><th>How it's addressed</th></tr></thead><tbody>
+        <tr><td>Internal</td><td>Confounds between conditions; demand effects</td><td>Random assignment; identical stimuli across conditions; randomized order and position; cover story; unlabeled responses; gated hypotheses</td></tr>
+        <tr><td>Construct</td><td>Responses may not represent real sycophancy; one question may not capture preference</td><td>Responses built from published sycophancy categories; six-item composite with reliability check; manipulation check</td></tr>
+        <tr><td>External</td><td>Convenience sample of mostly college students</td><td>Sample described (student share, AI use); conclusions limited to similar populations</td></tr>
+        <tr><td>Ecological</td><td>Rating written scenarios isn't the same as a real conversation about your own life</td><td>Acknowledged as the main limitation; Cheng et al.'s live-chat study addresses this side</td></tr>
+        <tr><td>Statistical conclusion</td><td>Low power; multiple tests; ordinal data</td><td>Power analysis; Holm correction across H1–H3; nonparametric robustness tests</td></tr>
+      </tbody></table></div>
+    </dd>
+    <dt>PROCEDURE</dt><dd><p>Consent (18+) → three background questions → perspective instructions (random assignment) → six scenarios in random order, with response position randomized per scenario and question order counterbalanced per participant → three follow-up questions → debrief explaining the real purpose and showing what each response was doing.</p></dd>
+    <dt>PILOT &amp; PREREGISTRATION</dt><dd><p>The procedure was piloted to check timing and wording; pilot responses were deleted and are not reported. The hypotheses, measures, exclusions, and analysis plan were written down before data collection (see the preregistration document in the project repository).</p></dd>
+    <dt>ETHICS</dt><dd><p>Voluntary, anonymous, adults only. No names, emails, IP addresses, or free-text answers are collected. The cover story is a mild omission, not a lie, and every participant is fully debriefed. This is a course project and was not reviewed by an IRB; findings are shared within the class. Presenting them as publishable research would require UM IRB review before collecting data.</p></dd>
+    <dt>WHAT IT CAN CONCLUDE</dt><dd><p>Because perspective is randomly assigned and nothing else differs between groups, a significant H1 would support a causal claim: thinking about your own situation increases preference for sycophantic advice, in this sample and with these scenarios. It can't say how large the effect is in the general population, or whether it holds in real conversations with real chatbots. Those questions need a larger, more diverse sample and responses taken from live models, which would be the natural follow-up.</p></dd>
+    <dt>LIMITATIONS</dt><dd><p>Convenience sample. Six scenarios written for the study rather than sampled from real conversations, so results may depend on these particular items. Responses are more contrasting than most real chatbot output. Imagined situations, not participants' own. Self-reported ratings, which don't always match behavior.</p></dd>
   </dl>
   </div></div>
 </div></section>
 
-<section id="background"><div class="wrap">
-  <div class="sec-head"><div class="num">04 / BACKGROUND</div><div><h2>What existing research shows</h2></div></div>
+<section id="stats" class="proj"><div class="wrap">
+  <div class="sec-head"><div class="num">04 / STATISTICS</div><div><h2>How to read the statistics</h2><p class="lead prose">What each test is, why it was chosen for this data, and how to interpret the live numbers in section 02.</p></div></div>
+  <div class="body-grid"><div class="spacer"></div><div id="statsGuide"></div></div>
+</div></section>
+
+<section id="background" class="proj"><div class="wrap">
+  <div class="sec-head"><div class="num">05 / BACKGROUND</div><div><h2>What existing research shows</h2></div></div>
   <div class="body-grid"><div class="spacer"></div><div>
     <div class="prose">
       <h3>Sycophancy is common</h3>
@@ -77,9 +136,8 @@
       <div><div class="v">+13%</div><p>Increase in likelihood of returning to the sycophantic AI, which participants also rated 9–15% higher in quality.</p><div class="src">Cheng et al., Studies 2–3</div></div>
     </div>
     <div class="prose">
-      <p>Two details from that study shaped this one. Making the response friendlier didn't change the effect, and neither did telling participants the response came from an AI. People rated AI responses lower than human ones but were still influenced. That raises the question H1 tests: if a label names the <i>behavior</i> (agreeing with you) instead of the source, does that change anything?</p>
-      <h3 style="margin-top:34px">It's mostly social, not factual</h3>
-      <p>Early research measured whether models agree with users' false factual claims (Sharma et al., 2024). Cheng and colleagues' ELEPHANT benchmark broadened this to <b>social sycophancy</b>, which they define as excessive preservation of the user's "face," or desired self-image. It shows up as emotional validation, vague hedging, accepting a flawed premise, and siding with whoever is asking in a moral conflict. Advice questions often have no single right answer, which is what makes these moves hard to notice. The scenarios in this study were built around these categories.</p>
+      <h3>It's mostly social, not factual</h3>
+      <p>Early research measured whether models agree with users' false factual claims (Sharma et al., 2024). Cheng and colleagues' ELEPHANT benchmark broadened this to <b>social sycophancy</b>, defined as excessive preservation of the user's "face," or desired self-image. It shows up as emotional validation, vague hedging, accepting a flawed premise, and siding with whoever is asking. The scenarios in this study were built around these categories.</p>
       <h3 style="margin-top:34px">Why it happens</h3>
       <p>Chatbots are fine-tuned on human preferences: people compare responses, and the model learns to produce the preferred ones. Sharma et al. found that responses matching the user's views were more likely to be preferred, and that people sometimes chose a convincing sycophantic answer over a correct one. Cheng et al. describe the result as a perverse incentive: the feature that causes harm is the same one that drives engagement.</p>
     </div>
@@ -90,61 +148,61 @@
       <div><b>May 2</b><span>OpenAI's postmortem says the update relied too heavily on short-term user feedback and that sycophancy wasn't explicitly part of pre-launch testing.</span></div>
     </div>
     <div class="prose">
-      <h3>The case for friction</h3>
-      <p>Zohar, Bloom, and Inzlicht (<i>Communications Psychology</i>, 2026) argue that AI removes effort from activities where the effort is the point. They distinguish <b>productive friction</b>, manageable difficulty that builds skill and understanding, from <b>unproductive friction</b> that is simply a burden. In relationships, disagreement and misunderstanding are how people learn to take other perspectives, and they identify adolescents as most at risk from always-agreeable AI.</p>
+      <h3>Self versus others</h3>
+      <p>Self-enhancement, the motive to see oneself positively, is one of the strongest drivers of how people seek and process feedback about themselves (Sedikides, 1993). People also expect more positive feedback for themselves than for others (Hepper et al., 2011). Research on decisions made for oneself versus others finds that differences depend on the domain: a meta-analysis of 49 studies found no overall self-other difference, but decisions in the interpersonal domain differed systematically (Batteux et al., 2019). That makes advice about relationships and conflicts a natural place to test whether preference for sycophancy is self-serving.</p>
+      <h3 style="margin-top:34px">The case for friction</h3>
+      <p>Zohar, Bloom, and Inzlicht (<i>Communications Psychology</i>, 2026) argue that AI removes effort from activities where the effort is the point. They distinguish <b>productive friction</b>, manageable difficulty that builds skill and understanding, from <b>unproductive friction</b> that is simply a burden. In relationships, disagreement and misunderstanding are how people learn to take other perspectives, and they identify adolescents as most at risk from always-agreeable AI. Common Sense Media (2025) found that 72% of U.S. teens have used AI companions, and about a third of teen users have chosen an AI over a person for a serious conversation.</p>
     </div>
-    <div class="two">
-      <div><h4>Frictionless</h4><p>Agrees with your account of the argument. Calls your draft great. Always available and never needs anything in return.</p><p class="muted small" style="margin:0">Feels supportive. Over time, can set the expectation that others should always agree.</p></div>
-      <div><h4>Productive friction</h4><p>Asks what the other person would say. Names the gap in the plan. Points you back to the people in your life.</p><p class="muted small" style="margin:0">Feels slightly worse in the moment. Builds judgment and perspective-taking.</p></div>
-    </div>
-    <p class="prose">This matters at scale: Common Sense Media (2025) found that 72% of U.S. teens have used AI companions, and about a third of teen users have chosen an AI over a person for a serious conversation.</p>
   </div></div>
 </div></section>
 
-<section id="takeaways"><div class="wrap">
-  <div class="sec-head"><div class="num">05 / TAKEAWAYS</div><div><h2>What the public should know</h2></div></div>
+<section id="takeaways" class="proj"><div class="wrap">
+  <div class="sec-head"><div class="num">06 / TAKEAWAYS</div><div><h2>What the public should know</h2></div></div>
   <div class="body-grid"><div class="spacer"></div><div>
     <ol class="list">
       <li><div><h3>Agreement is not evidence.</h3><p>A chatbot telling you you're right says little about whether you are. Models affirm users about half again as often as people do, including when the user is clearly in the wrong.</p></div></li>
-      <li><div><h3>The way you ask shapes the answer.</h3><p>"He's overreacting, right?" invites agreement. Retell the story from the other person's point of view. If the verdict flips, the chatbot was following you, not the facts.</p></div></li>
+      <li><div><h3>Ask what you'd want for a friend.</h3><p>If you'd want a friend to hear the honest answer, you probably need it too. Retell your situation as if it were a friend's and see whether the chatbot's verdict changes.</p></div></li>
       <li><div><h3>Ask for friction directly.</h3><p>Chatbots will push back when asked. Add any of these to an advice conversation:</p><div class="prompts" id="prompts"></div></div></li>
       <li><div><h3>Notice how you feel afterward.</h3><p>If you leave a conversation feeling completely right, with nothing to do except wait for an apology, treat that as a signal. Good advice usually gives you something to do.</p></div></li>
       <li><div><h3>Bring it back to people.</h3><p>Using AI to sort out your thoughts is fine. Then take them to someone who knows you. Their disagreement carries weight because they have their own perspective.</p></div></li>
     </ol>
-    <p class="prose" style="margin-top:30px">For developers and regulators, Cheng et al. recommend treating sycophancy as its own category of harm, auditing for it before release, optimizing for long-term outcomes instead of immediate approval, and investing in AI literacy. The debrief at the end of this study is a small version of that last recommendation.</p>
+    <p class="prose" style="margin-top:30px">For developers and regulators, Cheng et al. recommend treating sycophancy as its own category of harm, auditing for it before release, optimizing for long-term outcomes instead of immediate approval, and investing in AI literacy. If this study finds that people want sycophancy for themselves even while recognizing it as worse advice, literacy alone won't be enough, and design and evaluation standards matter more.</p>
   </div></div>
 </div></section>
 
-<section id="about"><div class="wrap">
-  <div class="sec-head"><div class="num">06 / ABOUT</div><div><h2>Designer's statement</h2></div></div>
+<section id="about" class="proj"><div class="wrap">
+  <div class="sec-head"><div class="num">07 / ABOUT</div><div><h2>Designer's statement</h2></div></div>
   <div class="body-grid"><div class="spacer"></div><div class="prose">
-    <p>I chose sycophancy because it's the AI risk I'm most likely to fall for myself. A wrong fact is easy to check. An AI telling me I handled a situation well feels good, and I'm not looking for reasons to doubt it. Cheng et al. showed that feeling is the mechanism: people trusted and preferred the AI that hurt their judgment.</p>
-    <p>My first version of this project summarized that research and let visitors compare two chatbots. I wanted to contribute something new, so I turned the comparison into an experiment. Cheng et al. found that telling people a response came from an AI didn't reduce its influence. My study tests a different kind of label, one that names the behavior. If people still prefer the yes-man after being told it's built to agree with them, awareness alone isn't much protection, and the burden shifts toward how these systems are designed.</p>
-    <p>When I proposed the project, Professor McKeever asked whether users should get specific topics or be able to ask anything. For a study, fixed scenarios were the right call: every participant sees the same materials, so the comparison between groups is fair. I picked the six scenarios to cover the different forms of sycophancy in the literature, and I kept the explanations until the end so they couldn't affect later answers.</p>
-    <p>I also didn't want the friction bot to be harsh. The research doesn't say people need meaner AI. It says they need AI that doesn't automatically take their side. Every friction response acknowledges the person first, then adds the missing perspective, asks a real question, and gives a next step.</p>
+    <p>I chose sycophancy because it's the AI risk I'm most likely to fall for myself. A wrong fact is easy to check. An AI telling me I handled a situation well feels good, and I'm not looking for reasons to doubt it.</p>
+    <p>My first version of this project summarized the research and let visitors compare two labeled chatbots. I wanted to contribute something new, so I turned it into an experiment. Before collecting data I realized the labels gave away which answer I thought was better, so any result would mostly measure people guessing what I wanted. I rebuilt the study around a question existing research hasn't answered: do people want sycophantic advice more for themselves than for a friend? If they do, the preference isn't just about not recognizing good advice. It's self-serving, and teaching people what good advice looks like might not be enough.</p>
+    <p>When I proposed the project, Professor McKeever asked whether users should get specific topics or be able to ask anything. For an experiment, fixed scenarios were the right call: every participant sees exactly the same materials, so the only difference between groups is the one I manipulated. I picked six scenarios that cover the different forms of sycophancy in the literature.</p>
+    <p>I applied the study design and statistics methods from ROB 340 (Human Evaluation of Robots) and EECS 481 (Software Engineering): stating research questions and hypotheses before collecting data, choosing between- and within-subjects factors based on carryover risk, controlling order effects through randomization and counterbalancing, adding a manipulation check, running a power analysis, and choosing tests based on the type of data.</p>
     <h3 style="margin-top:30px">AI use</h3>
-    <p>I used Claude to help gather and summarize sources, draft the scenario responses, write the site's code, and implement the statistics. I chose the topic, designed the experiment and hypotheses, made the design decisions, checked the statistics against the original papers and against SciPy, and edited the writing.</p>
+    <p>I used Claude to help gather and summarize sources, draft the scenario responses, write the site's code, and implement the statistics. I chose the topic and the research questions, made the design decisions, checked the statistics against the original papers and against SciPy, and edited the writing.</p>
     <p class="muted small">Contact: rkotta@umich.edu</p>
   </div></div>
 </div></section>
 
-<section class="sources"><div class="wrap">
+<section class="sources proj"><div class="wrap">
   <div class="sec-head"><div class="num">REFERENCES</div><div></div></div>
   <div class="body-grid"><div class="spacer"></div><div class="prose">
   <ol>
+    <li>Batteux, E., Ferguson, E., &amp; Tunney, R. J. (2019). Do our risk preferences change when we make decisions for others? A meta-analysis of self-other differences in decisions involving risk. <i>PLOS ONE, 14</i>(5), e0216566. <a href="https://doi.org/10.1371/journal.pone.0216566">doi.org/10.1371/journal.pone.0216566</a></li>
     <li>Cheng, M., Lee, C., Khadpe, P., Yu, S., Han, D., &amp; Jurafsky, D. (2026). Sycophantic AI decreases prosocial intentions and promotes dependence. <i>Science, 391</i>, eaec8352. <a href="https://doi.org/10.1126/science.aec8352">doi.org/10.1126/science.aec8352</a></li>
     <li>Cheng, M., Yu, S., Lee, C., Khadpe, P., Ibrahim, L., &amp; Jurafsky, D. (2026). ELEPHANT: Measuring and understanding social sycophancy in LLMs. <i>ICLR 2026</i>. <a href="https://arxiv.org/abs/2505.13995">arXiv:2505.13995</a></li>
-    <li>Zohar, E., Bloom, P., &amp; Inzlicht, M. (2026). Against frictionless AI. <i>Communications Psychology</i>. <a href="https://osf.io/preprints/psyarxiv/8efjx_v2">PsyArXiv preprint</a></li>
-    <li>Sharma, M., Tong, M., Korbak, T., et al. (2024). Towards understanding sycophancy in language models. <i>ICLR 2024</i>. <a href="https://arxiv.org/abs/2310.13548">arXiv:2310.13548</a></li>
+    <li>Hepper, E. G., Hart, C. M., Gregg, A. P., &amp; Sedikides, C. (2011). Motivated expectations of positive feedback in social interactions. <i>Journal of Social Psychology, 151</i>(4), 455–477. <a href="https://eprints.soton.ac.uk/147683">eprints.soton.ac.uk</a></li>
     <li>OpenAI. (2025, April 29). Sycophancy in GPT-4o: What happened and what we're doing about it. <a href="https://openai.com/index/sycophancy-in-gpt-4o/">openai.com</a></li>
     <li>OpenAI. (2025, May 2). Expanding on what we missed with sycophancy. <a href="https://openai.com/index/expanding-on-sycophancy/">openai.com</a></li>
     <li>Robb, M. B., &amp; Mann, S. (2025). <i>Talk, trust, and trade-offs: How and why teens use AI companions.</i> Common Sense Media. <a href="https://www.commonsensemedia.org/research/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions">commonsensemedia.org</a></li>
+    <li>Sedikides, C. (1993). Assessment, enhancement, and verification determinants of the self-evaluation process. <i>Journal of Personality and Social Psychology, 65</i>(2), 317–338.</li>
+    <li>Sharma, M., Tong, M., Korbak, T., et al. (2024). Towards understanding sycophancy in language models. <i>ICLR 2024</i>. <a href="https://arxiv.org/abs/2310.13548">arXiv:2310.13548</a></li>
+    <li>Zohar, E., Bloom, P., &amp; Inzlicht, M. (2026). Against frictionless AI. <i>Communications Psychology</i>. <a href="https://osf.io/preprints/psyarxiv/8efjx_v2">PsyArXiv preprint</a></li>
   </ol>
   </div></div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>The Yes-Man Test · COMM 349 · Fall 2026</span><span>Anonymous data · Open method</span></div></footer>
+<footer><div class="wrap"><span class="study-only">Chatbot Advice Study · COMM 349 · Fall 2026</span><span class="proj">The Yes-Man Test · COMM 349 · Fall 2026</span><span>Anonymous data · Open method</span></div></footer>
 <div class="tip" id="tip"></div>
 <div class="toast" id="toast"></div>
 <script type="module" src="/assets/app.js"></script>
